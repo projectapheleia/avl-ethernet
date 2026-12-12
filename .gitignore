@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+
+# Extracted IEEE text: licensed material, never commit
+.spec/
+
+# Simulation
+sim_build/
+sim_build_icarus/
+results.xml
+results_icarus.xml
+*.vcd
+*.fst
+*.fsdb
+.failed
+.passed
+.failed_icarus
+.passed_icarus
+*.log
+doc/build/
+coverage.json
+frames.pcap
+frames.pcapng
+*.csv
+.ruff_cache/

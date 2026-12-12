@@ -1,0 +1,55 @@
+[project]
+name = "avl-ethernet"
+version = "0.1.0"
+description = "Apheleia Verification Library - Ethernet (IEEE Std 802.3) verification component."
+authors = [{name = "avl", email = "avl@projectapheleia.net"}]
+maintainers = [{name = "avl", email = "avl@projectapheleia.net"}]
+keywords = ["hdl", "verification", "AVL", "UVM", "Ethernet", "MII", "GMII", "XGMII", "IEEE 802.3"]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python"
+]
+dependencies = [
+    "avl-core>=1.2.0",
+    "cocotb>=2.0.0",
+    "dpkt>=1.9.8",
+    "python-pcapng>=2.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "sphinx>=8.1.3",
+    "sphinx_rtd_theme>=3.0.2",
+    "sphinxcontrib-wavedrom>=3.0.4",
+    "wavedrom>=2.0.3",
+    "ruff>=0.11.0"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "avl_ethernet" }]
+include = [{ path = "avl_ethernet/rtl/*.sv", format = ["sdist", "wheel"] }]
+
+[tool.ruff]
+target-version = "py310"
+src = ["avl_ethernet", "examples"]
+exclude = ["doc", "build", "dist", "venv", ".venv", ".spec"]
+line-length = 200
+fix = false
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 30
+
+[project.scripts]
+avl-ethernet-get-verilog = "avl_ethernet._tools:get_verilog"
+avl-ethernet-trace = "avl_ethernet._tools:trace"
